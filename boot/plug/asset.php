@@ -11,7 +11,7 @@ foreach ([
         $u = $path ? $link . '?v=' . (is_file($path) ? filemtime($path) : 0) : $link;
         extract($value[2], EXTR_SKIP);
         if (isset($href) && is_callable($href)) {
-            $value[2]['href'] = fire($href, [$u, $value, $key], null, Asset::class);
+            $value[2]['href'] = hit($href, [$u, $value, $key], null, Asset::class);
         } else if (empty($href)) {
             $value[2]['href'] = $u;
         }
@@ -30,7 +30,7 @@ foreach ([
         $u = $path ? $link . '?v=' . (is_file($path) ? filemtime($path) : 0) : $link;
         extract($value[2], EXTR_SKIP);
         if (isset($src) && is_callable($src)) {
-            $value[2]['src'] = fire($src, [$u, $value, $key], null, Asset::class);
+            $value[2]['src'] = hit($src, [$u, $value, $key], null, Asset::class);
         } else if (empty($src)) {
             $value[2]['src'] = $u;
         }

@@ -18,13 +18,13 @@ namespace x\asset {
         // Capture the `<head>…</head>` part
         if (false !== ($a = \strpos($content, '<head')) && \strspn($content, " \n\r\t>", $a + 5)) {
             if (false !== ($b = \strpos($content, '</head>'))) {
-                $content = \substr($content, 0, $a) . \Hook::fire('head', [\substr($content, $a, ($b += 7) - $a)], null, \Asset::class) . \substr($content, $b);
+                $content = \substr($content, 0, $a) . \Hook::hit('head', [\substr($content, $a, ($b += 7) - $a)], null, \Asset::class) . \substr($content, $b);
             }
         }
         // Capture the `<body>…</body>` part
         if (false !== ($a = \strpos($content, '<body')) && \strspn($content, " \n\r\t>", $a + 5)) {
             if (false !== ($b = \strpos($content, '</body>'))) {
-                $content = \substr($content, 0, $a) . \Hook::fire('body', [\substr($content, $a, ($b += 7) - $a)], null, \Asset::class) . \substr($content, $b);
+                $content = \substr($content, 0, $a) . \Hook::hit('body', [\substr($content, $a, ($b += 7) - $a)], null, \Asset::class) . \substr($content, $b);
             }
         }
         return $content;

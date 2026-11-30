@@ -33,7 +33,7 @@ final class Asset extends Proxy {
                 $r = [];
                 if (is_callable($task)) {
                     foreach ($lot as $k => $v) {
-                        $r[] = fire($task, [$v, $k], static::class);
+                        $r[] = hit($task, [$v, $k], static::class);
                     }
                 } else {
                     foreach ($lot as $k => $v) {
@@ -67,15 +67,11 @@ final class Asset extends Proxy {
         }
         $path = substr($path, 0, strcspn($path, '?&#')); // Ignore query and/or hash part in the file path
         // Full path, be quick!
-        if (0 === strpos($path = strtr($path, '/', D), PATH)) {
+        if (0 === strpos($path = strtr($path, '/', D), PATH . D)) {
             return exist($path, 1) ?: null;
         }
-        // Return the path relative to the `.\lot\asset` or `.` folder if exist!
-        $path = ltrim($path, D);
-        return exist([
-            LOT . D . 'asset' . D . $path,
-            PATH . D . $path
-        ], 1) ?: null;
+        // Return the path relative to the `.\lot\asset` folder if exist!
+        return exist(LOT . D . 'asset' . D . ltrim($path, D), 1) ?: null;
     }
 
     public static function let($path = null) {
