@@ -8,12 +8,11 @@ foreach ([
         if (!$path && !$x) {
             return '<!-- ' . $key . ' -->';
         }
-        $u = $path ? $link . (is_file($path) ? '?' . dechex(filemtime($path)) : "") : $link;
         extract($value[2], EXTR_SKIP);
         if (isset($href) && is_callable($href)) {
-            $value[2]['href'] = hit($href, [$u, $value, $key], null, Asset::class);
+            $value[2]['href'] = hit($href, [$link, $value, $key], null, Asset::class);
         } else if (empty($href)) {
-            $value[2]['href'] = $u;
+            $value[2]['href'] = $link;
         }
         $value[0] = 'link';
         $value[1] = false;
@@ -27,12 +26,11 @@ foreach ([
         if (!$path && !$x) {
             return '<!-- ' . $key . ' -->';
         }
-        $u = $path ? $link . (is_file($path) ? '?' . dechex(filemtime($path)) : "") : $link;
         extract($value[2], EXTR_SKIP);
         if (isset($src) && is_callable($src)) {
-            $value[2]['src'] = hit($src, [$u, $value, $key], null, Asset::class);
+            $value[2]['src'] = hit($src, [$link, $value, $key], null, Asset::class);
         } else if (empty($src)) {
-            $value[2]['src'] = $u;
+            $value[2]['src'] = $link;
         }
         $value[0] = 'script';
         return new HTML($value);

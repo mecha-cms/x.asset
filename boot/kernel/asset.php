@@ -49,7 +49,21 @@ final class Asset extends Proxy {
     }
 
     public static function link(string $link) {
-        $path = self::path($link);
+        extract(lot(), EXTR_SKIP);
+        if ($path = self::path($link)) {
+            $sub = trim($state->x->asset->sub ?? 'asset', '/');
+            [$n, $name, $r] = patch(["", "", ""], explode(D, substr($path, strlen(dirname(__DIR__, 4) . D)), 3));
+            if ('x' === $n || 'y' === $n) {
+                if (in_array(pathinfo($r, PATHINFO_FILENAME), ['index', 'index.max', 'index.min'], true)) {
+                    return long('/' . $sub . '/' . $n . '/' . $name . '.' . pathinfo($r, PATHINFO_EXTENSION));
+                }
+                if ('index' === strstr($r = strtr($r, D, '/'), '/', true)) {
+                    $route = false === strpos($r = substr($r, 6), '/') ? pathinfo($r, PATHINFO_FILENAME) : dirname($r) . '/' . pathinfo($r, PATHINFO_FILENAME);
+                    $x = pathinfo($r, PATHINFO_EXTENSION);
+                    return long('/' . $sub . '/' . $n . '/' . $name . '/' . $route . '.' . $x);
+                }
+            }
+        }
         return isset($path) ? To::link($path) : (false !== strpos($link, '://') || 0 === strpos($link, '//') || 0 === strpos($link, 'data:') ? $link : null);
     }
 

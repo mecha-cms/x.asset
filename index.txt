@@ -51,9 +51,9 @@ Asset::set('.\lot\asset\file-2.css', 1);
 Asset::set('.\lot\asset\file-3.css', 2, ['media' => 'screen']);
 
 // Will produce this result…
-// <link href="http://127.0.0.1/lot/asset/file-2.css" rel="stylesheet">
-// <link href="http://127.0.0.1/lot/asset/file-3.css" media="screen" rel="stylesheet">
-// <link href="http://127.0.0.1/lot/asset/file-1.css" rel="stylesheet">
+// <link href="http://127.0.0.1/asset/file-2.css" rel="stylesheet">
+// <link href="http://127.0.0.1/asset/file-3.css" media="screen" rel="stylesheet">
+// <link href="http://127.0.0.1/asset/file-1.css" rel="stylesheet">
 ~~~
 
 To append CSS assets to the `<head>` section, write this code in an `index.php` file:
