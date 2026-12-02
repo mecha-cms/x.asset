@@ -27,7 +27,7 @@ final class Asset extends Proxy {
         if ($v = self::_($x)) {
             $task = $v[0];
             if ($lot = self::$lot[1][$x] ?? 0) {
-                usort($lot, function ($a, $b) {
+                uasort($lot, static function ($a, $b) {
                     return $a['stack'] <=> $b['stack'];
                 });
                 $r = [];

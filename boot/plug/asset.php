@@ -8,7 +8,7 @@ foreach ([
         if (!$path && !$x) {
             return '<!-- ' . $key . ' -->';
         }
-        $u = $path ? $link . '?v=' . (is_file($path) ? filemtime($path) : 0) : $link;
+        $u = $path ? $link . (is_file($path) ? '?' . dechex(filemtime($path)) : "") : $link;
         extract($value[2], EXTR_SKIP);
         if (isset($href) && is_callable($href)) {
             $value[2]['href'] = hit($href, [$u, $value, $key], null, Asset::class);
@@ -27,7 +27,7 @@ foreach ([
         if (!$path && !$x) {
             return '<!-- ' . $key . ' -->';
         }
-        $u = $path ? $link . '?v=' . (is_file($path) ? filemtime($path) : 0) : $link;
+        $u = $path ? $link . (is_file($path) ? '?' . dechex(filemtime($path)) : "") : $link;
         extract($value[2], EXTR_SKIP);
         if (isset($src) && is_callable($src)) {
             $value[2]['src'] = hit($src, [$u, $value, $key], null, Asset::class);
