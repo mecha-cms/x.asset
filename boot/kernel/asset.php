@@ -63,8 +63,9 @@ final class Asset extends Proxy {
                     return long('/' . $sub . '/' . $n . '/' . $name . '/' . $route . '.' . $x);
                 }
             }
+            return To::link($path);
         }
-        return isset($path) ? To::link($path) : (false !== strpos($link, '://') || 0 === strpos($link, '//') || 0 === strpos($link, 'data:') ? $link : null);
+        return false !== strpos($link, '://') || 0 === strpos($link, '//') || 0 === strpos($link, 'data:') ? $link : null;
     }
 
     public static function path(string $path) {
