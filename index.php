@@ -55,7 +55,7 @@ namespace x\asset {
                     if (\in_array($x, $seek, true)) {
                         $file = \exist(\dirname(__DIR__, 2) . \D . $n . \D . $sub . \D . 'index.{' . ($max ? 'max' : 'min') . '.,}' . $x, 1);
                     }
-                // Pipe `.\boot\{x,y}\*\index\*.*`
+                // Pipe `.\boot\{x,y}\*\index\**.*`
                 } else {
                     $route = false === \strpos($r, '/') ? \pathinfo($r, \PATHINFO_FILENAME) : \dirname($r) . \D . \pathinfo($r, \PATHINFO_FILENAME);
                     $x = \pathinfo($r, \PATHINFO_EXTENSION);
@@ -65,7 +65,7 @@ namespace x\asset {
                 }
             }
         }
-        // Pipe `.\lot\asset\*`
+        // Pipe `.\lot\asset\**.*`
         if ($file ??= \exist(\LOT . \D . 'asset' . \D . $path)) {
             if (!\in_array(\pathinfo($file, \PATHINFO_EXTENSION), $seek, true)) {
                 return $content;
