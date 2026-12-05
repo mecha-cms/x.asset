@@ -51,7 +51,10 @@ final class Asset extends Proxy {
     public static function link(string $link) {
         extract(lot(), EXTR_SKIP);
         if ($path = self::path($link)) {
+            $path = strtr(substr($path, strlen(PATH . D)), D, '/');
+            $proxy = (array) ($state->x->asset->proxy->path ?? []);
             $sub = trim($state->x->asset->sub ?? 'asset', '/');
+            // echo json_encode([$path,$proxy]);exit;
             [$n, $name, $r] = patch(["", "", ""], explode(D, substr($path, strlen(dirname(__DIR__, 4) . D)), 3));
             if ('x' === $n || 'y' === $n) {
                 if (in_array(pathinfo($r, PATHINFO_FILENAME), ['index', 'index.max', 'index.min'], true)) {

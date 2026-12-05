@@ -45,14 +45,18 @@ namespace x\asset {
             return $content;
         }
         \extract(\lot(), \EXTR_SKIP);
-        $f = $m = false;
+        $file = $m = 0;
+        $proxy = (array) ($state->x->asset->proxy->link ?? []);
         $test = \defined("\\TEST") && \TEST;
-        foreach ((array) ($state->x->asset->proxy ?? []) as $k => $v) {
+        foreach ($proxy as $k => $v) {
+            if (!$v) {
+                continue;
+            }
             if ($path === $k || \like($path, $k) && \preg_match(\pattern($k), $path, $m)) {
                 foreach ((array) $v as $vv) {
-                    if ($f = \exist(\PATH . ($m ? \vsprintf($vv, \array_slice($m, 1)) : $vv), 1)) {
+                    if ($file = \exist(\PATH . ($m ? \vsprintf($vv, \array_slice($m, 1)) : $vv), 1)) {
                         // Prefer source file in “test” mode
-                        if ($test && false !== \strpos($f, '.min.')) {
+                        if ($test && false !== \strpos($file, '.min.')) {
                             continue;
                         }
                         break 2;
@@ -60,11 +64,11 @@ namespace x\asset {
                 }
             }
         }
-        if (!$f) {
+        if (!$file) {
             return $content;
         }
-        $size = \filesize($f);
-        $time = \filemtime($f);
+        $size = \filesize($file);
+        $time = \filemtime($file);
         \status([
             'cache-control' => $test ? 'no-cache' : 'public, max-age=31536000',
             'etag' => $t = '"' . \dechex($size + $time + ($test ? 1 : 0)) . '"',
@@ -74,11 +78,11 @@ namespace x\asset {
             \status(304);
             exit;
         }
-        if (false !== ($ff = \fopen($f, 'rb'))) {
+        if (false !== ($f = \fopen($file, 'rb'))) {
             \status(200);
-            \type((new \File($f))->type ?? 'text/plain');
-            \fpassthru($ff);
-            \fclose($ff);
+            \type((new \File($file))->type ?? 'text/plain');
+            \fpassthru($f);
+            \fclose($f);
             exit;
         }
         return $content;
