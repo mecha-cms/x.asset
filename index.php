@@ -45,27 +45,22 @@ namespace x\asset {
             return $content;
         }
         \extract(\lot(), \EXTR_SKIP);
-        $f = false;
-        $s = \trim($path, '/');
-        $seek = (array) ($state->x->asset->seek ?? []);
+        $f = $m = false;
         $test = \defined("\\TEST") && \TEST;
         foreach ((array) ($state->x->asset->proxy ?? []) as $k => $v) {
-            $r = \sscanf($s, \trim($k, '/') . '%n');
-            if (!\is_int($n = \last($r)) || $n !== \strlen($s)) {
-                continue;
-            }
-            \array_pop($r); // Remove `$n`
-            foreach ((array) $v as $vv) {
-                if ($f = \exist(\PATH . \D . \vsprintf($vv, $r), 1)) {
-                    // Prefer source file in “test” mode
-                    if ($test && false !== \strpos($file, '.min.')) {
-                        continue;
+            if ($path === $k || \like($path, $k) && \preg_match(\pattern($k), $path, $m)) {
+                foreach ((array) $v as $vv) {
+                    if ($f = \exist(\PATH . ($m ? \vsprintf($vv, \array_slice($m, 1)) : $vv), 1)) {
+                        // Prefer source file in “test” mode
+                        if ($test && false !== \strpos($f, '.min.')) {
+                            continue;
+                        }
+                        break 2;
                     }
-                    break 2;
                 }
             }
         }
-        if (!$f || !\in_array(\pathinfo($f, \PATHINFO_EXTENSION), $seek, true)) {
+        if (!$f) {
             return $content;
         }
         $size = \filesize($f);
