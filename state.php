@@ -11,8 +11,8 @@ return [
             '/boot/%s/%s/index/%s.%s'
         ],
         '/[xy]/*/**/*.{apng,avif,css,gif,html,jpeg,jpg,js,json,mjs,png,svg,xml}' => [
-            '/boot/%s/%s/index/%s%s.min.%s',
-            '/boot/%s/%s/index/%s%s.%s'
+            '/boot/%s/%s/index/%s/%s.min.%s',
+            '/boot/%s/%s/index/%s/%s.%s'
         ],
         '/*.{apng,avif,css,gif,html,ico,jpeg,jpg,js,json,mjs,pdf,png,svg,txt,xml}' => '/lot/asset/%s.%s',
         '/**/*.{apng,avif,css,gif,html,ico,jpeg,jpg,js,json,mjs,pdf,png,svg,txt,xml}' => '/lot/asset/%s/%s.%s'
