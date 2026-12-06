@@ -51,19 +51,16 @@ final class Asset extends Proxy {
     public static function link(string $link) {
         extract(lot(), EXTR_SKIP);
         if ($path = self::path($link)) {
-            $path = strtr(substr($path, strlen(PATH . D)), D, '/');
+            $m = 0;
+            $path = strtr(substr($path, strlen(PATH)), D, '/');
             $proxy = (array) ($state->x->asset->proxy->path ?? []);
             $sub = trim($state->x->asset->sub ?? 'asset', '/');
-            // echo json_encode([$path,$proxy]);exit;
-            [$n, $name, $r] = patch(["", "", ""], explode(D, substr($path, strlen(dirname(__DIR__, 4) . D)), 3));
-            if ('x' === $n || 'y' === $n) {
-                if (in_array(pathinfo($r, PATHINFO_FILENAME), ['index', 'index.max', 'index.min'], true)) {
-                    return long('/' . $sub . '/' . $n . '/' . $name . '.' . pathinfo($r, PATHINFO_EXTENSION));
+            foreach ($proxy as $k => $v) {
+                if (!$v) {
+                    continue;
                 }
-                if ('index' === strstr($r = strtr($r, D, '/'), '/', true)) {
-                    $route = false === strpos($r = substr($r, 6), '/') ? pathinfo($r, PATHINFO_FILENAME) : dirname($r) . '/' . pathinfo($r, PATHINFO_FILENAME);
-                    $x = pathinfo($r, PATHINFO_EXTENSION);
-                    return long('/' . $sub . '/' . $n . '/' . $name . '/' . $route . '.' . $x);
+                if ($path === $k || \like($path, $k) && \preg_match(\pattern($k), $path, $m)) {
+                    return long('/' . $sub . ($m ? \vsprintf($v, \array_slice($m, 1)) : $v));
                 }
             }
             return To::link($path);
