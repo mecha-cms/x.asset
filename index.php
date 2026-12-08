@@ -48,6 +48,7 @@ namespace x\asset {
             return $content;
         }
         $size = \filesize($file);
+        $test = \defined("\\TEST") && 'x.asset' === \TEST;
         $time = \filemtime($file);
         \status([
             'cache-control' => $test ? 'no-cache' : 'public, max-age=31536000',
