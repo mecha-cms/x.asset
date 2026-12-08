@@ -51,19 +51,7 @@ final class Asset extends Proxy {
     public static function link(string $link) {
         extract(lot(), EXTR_SKIP);
         if ($path = self::path($link)) {
-            $m = 0;
-            $path = strtr(substr($path, strlen(PATH)), D, '/');
-            $proxy = (array) ($state->x->asset->proxy->path ?? []);
-            $sub = trim($state->x->asset->sub ?? 'asset', '/');
-            foreach ($proxy as $k => $v) {
-                if (!$v) {
-                    continue;
-                }
-                if ($path === $k || \like($path, $k) && \preg_match(\pattern($k), $path, $m)) {
-                    return long('/' . $sub . ($m ? \vsprintf($v, \array_slice($m, 1)) : $v));
-                }
-            }
-            return To::link($path);
+            return x\asset\seek\link($path) ?? To::link($path);
         }
         return false !== strpos($link, '://') || 0 === strpos($link, '//') || 0 === strpos($link, 'data:') ? $link : null;
     }

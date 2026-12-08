@@ -44,27 +44,7 @@ namespace x\asset {
         if (null !== $content) {
             return $content;
         }
-        \extract(\lot(), \EXTR_SKIP);
-        $file = $m = 0;
-        $proxy = (array) ($state->x->asset->proxy->link ?? []);
-        $test = \defined("\\TEST") && \TEST;
-        foreach ($proxy as $k => $v) {
-            if (!$v) {
-                continue;
-            }
-            if ($path === $k || \like($path, $k) && \preg_match(\pattern($k), $path, $m)) {
-                foreach ((array) $v as $vv) {
-                    if ($file = \exist(\PATH . ($m ? \vsprintf($vv, \array_slice($m, 1)) : $vv), 1)) {
-                        // Prefer source file in “test” mode
-                        if ($test && false !== \strpos($file, '.min.')) {
-                            continue;
-                        }
-                        break 2;
-                    }
-                }
-            }
-        }
-        if (!$file) {
+        if (!$file = \x\asset\seek\path($path)) {
             return $content;
         }
         $size = \filesize($file);
