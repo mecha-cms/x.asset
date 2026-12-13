@@ -49,7 +49,6 @@ final class Asset extends Proxy {
     }
 
     public static function link(string $link) {
-        extract(lot(), EXTR_SKIP);
         if ($path = self::path($link)) {
             return x\asset\seek\link($path) ?? To::link($path);
         }

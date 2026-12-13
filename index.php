@@ -37,8 +37,7 @@ namespace x\asset {
         if (null !== $content) {
             return $content;
         }
-        \extract(\lot(), \EXTR_SKIP);
-        return \Hook::hit('route.asset', [$content, \substr($path, \strlen(\trim($state->x->asset->sub ?? 'asset', '/')) + 1), $query, $hash]);
+        return \Hook::hit('route.asset', [$content, \substr($path, \strlen(\trim(\state('x.asset.hub') ?? 'asset', '/')) + 1), $query, $hash]);
     }
     function route__asset($content, $path) {
         if (null !== $content) {
