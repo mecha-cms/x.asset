@@ -33,7 +33,7 @@ final class Asset extends Proxy {
                 $r = [];
                 if (is_callable($task)) {
                     foreach ($lot as $k => $v) {
-                        $r[] = hit($task, [$v, $k], static::class);
+                        $r[] = _hit($task, [$v, $k], static::class);
                     }
                 } else {
                     foreach ($lot as $k => $v) {
@@ -50,7 +50,7 @@ final class Asset extends Proxy {
 
     public static function link(string $link) {
         if ($path = self::path($link)) {
-            return x\asset\seek\link($path) ?? To::link($path);
+            return x\asset\seek\link($path) ?? _link($path);
         }
         return false !== strpos($link, '://') || 0 === strpos($link, '//') || 0 === strpos($link, 'data:') ? $link : null;
     }
@@ -65,15 +65,15 @@ final class Asset extends Proxy {
             if ($path !== substr($path, 0, strcspn($path, '?&#'))) {
                 return null; // Internal link, with query and/or hash part
             }
-            $path = To::path($path);
+            $path = _path($path);
         }
         $path = substr($path, 0, strcspn($path, '?&#')); // Ignore query and/or hash part in the file path
         // Full path, be quick!
         if (0 === strpos($path = strtr($path, '/', D), PATH . D)) {
-            return exist($path, 1) ?: null;
+            return _exist($path, 1) ?: null;
         }
         // Return the path relative to the `.\lot\asset` folder if exist!
-        return exist(LOT . D . 'asset' . D . ltrim($path, D), 1) ?: null;
+        return _exist(LOT . D . 'asset' . D . ltrim($path, D), 1) ?: null;
     }
 
     public static function let($path = null) {
