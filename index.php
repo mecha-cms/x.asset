@@ -9,7 +9,7 @@ namespace {
 namespace x\asset {
     use Asset, File, Hook;
     use const TEST;
-    use function dechex, defined, fclose, filemtime, filesize, fopen, fpassthru, gmdate, strlen, strpos, strspn, substr, trim;
+    use function dechex, defined, fclose, filemtime, filesize, fopen, fpassthru, gmdate, session_write_close, strlen, strpos, strspn, substr, trim;
     use function _ask, _status, _type, _with, state, x\asset\seek\path;
     function body($body) {
         $v = Asset::join('*.js') . Asset::join('text/javascript') . Asset::join('text/js');
@@ -50,12 +50,13 @@ namespace x\asset {
         if (!$file = path($path)) {
             return $content;
         }
+        session_write_close();
+        $cache = !defined('TEST') || 'x.asset' !== TEST;
         $size = filesize($file);
-        $test = defined('TEST') && 'x.asset' === TEST;
         $time = filemtime($file);
         _with([
-            'cache-control' => $test ? 'no-cache' : 'public, max-age=31536000',
-            'etag' => $t = '"' . dechex($size + $time + ($test ? 1 : 0)) . '"',
+            'cache-control' => $cache ? 'public, max-age=31536000' : 'no-cache',
+            'etag' => $t = '"' . dechex($size + $time + ($cache ? 0 : 1)) . '"',
             'last-modified' => gmdate('D, d M Y H:i:s', $time) . ' GMT'
         ]);
         if ($t === _ask('if-none-match')) {
